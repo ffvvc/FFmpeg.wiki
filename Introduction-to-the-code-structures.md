@@ -15,7 +15,8 @@ Decoder split frame to multiple CTUs. Each CTU has 8 stages, each stage has a di
 1. **VVC_TASK_TYPE_SAO (S)**: Sample Adaptive Offset(SAO) stage
 1. **VVC_TASK_TYPE_ALF (A)**: Adaptive Loop Filter(ALF) stage
 
-Take the following image as an example. We can decode all the yellow blocks(Maybe more) at the same time.
+Take the following image as an example. We can decode all the yellow blocks(Maybe more) at the same time (Just informative, the actual situation may 
+ be more complex than this, you can check [ff_vvc_task_ready](https://github.com/ffvvc/FFmpeg/blob/main/libavcodec/vvc_thread.c#L173) for details)
 ![CTU](https://user-images.githubusercontent.com/75487591/216074470-9c7d8f8f-65ff-41c5-83d4-c15a38b3fdce.PNG)
 
 
