@@ -6,14 +6,18 @@ Plugin for ffmpeg. It accepts input packet, output yuv frame. We put each input 
 # vvc_thread.c
 
 Decoder split frame to multiple CTUs. Each CTU has 8 stages, each stage has a different task type. ff_vvc_task_ready will handle the dependencies between task types.
-1. **VVC_TASK_TYPE_PARSE**: This stage parses the bitstream at CTU level. A frame may have several parser points. Each point is independent.  We can parse them simultaneously. We use EntryPoint to represent parse points. Each slice has at least one Entrypoint. Depending on the tile structure and entropy_coding_sync_enabled_flag, we may have multiple EntryPoints in a slice. This stage may be blocked in temporal_luma_motion_vector when we select the temporal candidates.
-1. **VVC_TASK_TYPE_INTER**: This stage predicts CTU from inter. We have no intra dependency for this stage. Once the inter dependency is met, any CTU in this stage will be decoded at the same time. This stage may be blocked if inter pixels are not ready
-1. **VVC_TASK_TYPE_RECON**: This stage predicts CTU from Intra and does the transformation for the CTU. This stage also performs the CIIP prediction as it needs the result of the intra prediction.In this stage, the current CTU is dependent on the above, left, and above-left CTU. We have to schedule the task in a zigzag order.
-1. **VVC_TASK_TYPE_LMCS**: LMCS(Luma Mapping with Chroma Scaling) stage. This is the first stage for filters. Since the dependency is needed in VVC_TASK_TYPE_RECON, we have to wait until the bottom right CTU is done.
-1. **VVC_TASK_TYPE_DEBLOCK_V**: Vertical deblock stage 
-1. **VVC_TASK_TYPE_DEBLOCK_H**: Horizontal deblock stage 
-1. **VVC_TASK_TYPE_SAO**: Sample Adaptive Offset(SAO) stage
-1. **VVC_TASK_TYPE_ALF**: Adaptive Loop Filter(ALF) stage
+1. **VVC_TASK_TYPE_PARSE (P)**: This stage parses the bitstream at CTU level. A frame may have several parser points. Each point is independent.  We can parse them simultaneously. We use EntryPoint to represent parse points. Each slice has at least one Entrypoint. Depending on the tile structure and entropy_coding_sync_enabled_flag, we may have multiple EntryPoints in a slice. This stage may be blocked in temporal_luma_motion_vector when we select the temporal candidates.
+1. **VVC_TASK_TYPE_INTER (I)**: This stage predicts CTU from inter. We have no intra dependency for this stage. Once the inter dependency is met, any CTU in this stage will be decoded at the same time. This stage may be blocked if inter pixels are not ready
+1. **VVC_TASK_TYPE_RECON (R)**: This stage predicts CTU from Intra and does the transformation for the CTU. This stage also performs the CIIP prediction as it needs the result of the intra prediction.In this stage, the current CTU is dependent on the above, left, and above-left CTU. We have to schedule the task in a zigzag order.
+1. **VVC_TASK_TYPE_LMCS (L)**: LMCS(Luma Mapping with Chroma Scaling) stage. This is the first stage for filters. Since the dependency is needed in VVC_TASK_TYPE_RECON, we have to wait until the bottom right CTU is done.
+1. **VVC_TASK_TYPE_DEBLOCK_V (V)**: Vertical deblock stage 
+1. **VVC_TASK_TYPE_DEBLOCK_H (H)**: Horizontal deblock stage 
+1. **VVC_TASK_TYPE_SAO (S)**: Sample Adaptive Offset(SAO) stage
+1. **VVC_TASK_TYPE_ALF (A)**: Adaptive Loop Filter(ALF) stage
+
+Take the following image as an example. We can decode all the yellow blocks(Maybe more) at the same time.
+![CTU](https://user-images.githubusercontent.com/75487591/216074470-9c7d8f8f-65ff-41c5-83d4-c15a38b3fdce.PNG)
+
 
 # vvc_ctu.c
 
