@@ -28,6 +28,11 @@ TBA
 
 TBA
 
-# executor.c
+# Executor.c
 
-TBA
+FFmpeg's thread model has limitations, take HEVC for example:
+1. It can't support frame + slice (subframe) threads at the same time. Once you have a slice thread, it will disable the frame thread. This will hurt performance. 
+2. It only supports one-way calls. You can only send data to threads, the thread cannot create new tasks for future processes. This means you cannot split the decoder block into multiple stages. This will also affect performance.
+
+We create the executor to solve the above problems.
+Users call [ff_executor_execute](https://github.com/ffvvc/FFmpeg/blob/3cb136dc5fc70d65f9918453a842439323e81908/libavcodec/executor.h#L50) to submit tasks. The executor will use the [priority_higher](https://github.com/ffvvc/FFmpeg/blob/3cb136dc5fc70d65f9918453a842439323e81908/libavcodec/executor.h#L39) callback to reorder the task queue. A thread in the thread pool will wake up to check task readiness using the ready callback. Once a task is ready, it will use the run callback to execute the task.
