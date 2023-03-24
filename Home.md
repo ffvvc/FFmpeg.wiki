@@ -16,3 +16,5 @@ You can start with ff_vvc_task_run, see [introductions](https://github.com/ffvvc
 Nuo Mi \<nuomi2021@gmail.com\>
 
 Xu Mu \<toxumu@outlook.com\>
+
+frankplow \<post@frankplowman.com\>
