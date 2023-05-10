@@ -20,6 +20,9 @@ Clip | FPS
 -- | -- 
 RitualDance_1920x1080_60_10_420_32_LD.26 | 138
 RitualDance_1920x1080_60_10_420_37_RA.266 | 148
+NovosobornayaSquare_1920x1080.bin|157
+Chimera_8bit_1080P_1000_frames.vvc|171
+BQTerrace_1920x1080_60_10_420_22_RA.vvc|81
 Tango2_3840x2160_60_10_420_27_LD.266 | 35
 
 ## Contributors(based on patch merge time):
