@@ -11,6 +11,17 @@ We are targeting to submit vvc native decoder to FFmpeg upstream.
 ## How to read the code?
 You can start with ff_vvc_task_run, see [introductions](https://github.com/ffvvc/FFmpeg/wiki/Introduction-to-the-code-structures#vvc_threadc).
 
+## Performance data
+Command: 3 times average for "ffmpeg -i xxx.bit -vsync 0 -f rawvideo /dev/null -y"
+
+
+[580a67f](https://github.com/ffvvc/FFmpeg/commit/580a67f9f1da46b8c2a359bc9b0b10404f0b8d42) on i7-12700
+Clip | FPS
+-- | -- 
+RitualDance_1920x1080_60_10_420_32_LD.26 | 138
+RitualDance_1920x1080_60_10_420_37_RA.266 | 148
+Tango2_3840x2160_60_10_420_27_LD.266 | 35
+
 ## Contributors(based on patch merge time):
 
 Nuo Mi \<nuomi2021@gmail.com\>
