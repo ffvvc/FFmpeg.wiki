@@ -25,6 +25,13 @@ Chimera_8bit_1080P_1000_frames.vvc|171
 BQTerrace_1920x1080_60_10_420_22_RA.vvc|81
 Tango2_3840x2160_60_10_420_27_LD.266 | 35
 
+[580a67f](https://github.com/ffvvc/FFmpeg/commit/580a67f9f1da46b8c2a359bc9b0b10404f0b8d42) on i7-11700k
+Clip | FPS
+-- | -- 
+RitualDance_1920x1080_60_10_420_32_LD.266 | 138
+RitualDance_1920x1080_60_10_420_37_RA.266 | 150
+Tango2_3840x2160_60_10_420_27_LD.266 | 33 
+
 ## Contributors(based on patch merge time):
 
 Nuo Mi \<nuomi2021@gmail.com\>
