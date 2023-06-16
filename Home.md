@@ -39,3 +39,5 @@ Nuo Mi \<nuomi2021@gmail.com\>
 Xu Mu \<toxumu@outlook.com\>
 
 frankplow \<post@frankplowman.com\>
+
+Shaun Loo \<shaunloo10@gmail.com\>
