@@ -12,10 +12,10 @@ We are targeting to submit vvc native decoder to FFmpeg upstream.
 You can start with ff_vvc_task_run, see [introductions](https://github.com/ffvvc/FFmpeg/wiki/Introduction-to-the-code-structures#vvc_threadc).
 
 ## Performance data
-Command: 3 times average for "ffmpeg -i xxx.bit -vsync 0 -f rawvideo /dev/null -y"
+Command: [perf.py](https://github.com/ffvvc/tests/blob/main/tools/perf.py) -f ./ffmpeg performance/
 
 
-[577acdea](https://github.com/ffvvc/FFmpeg/commit/577acdea625e4d1ac4a0b1a6d16fc94f1fab02ab) on i7-12700
+[577acdea](https://github.com/ffvvc/FFmpeg/commit/577acdea625e4d1ac4a0b1a6d16fc94f1fab02ab) on i7-12700:
 Clip | FPS
 -- | -- 
 BQTerrace_1920x1080_60_10_420_22_RA.vvc | 120.0 |
@@ -25,7 +25,9 @@ RitualDance_1920x1080_60_10_420_32_LD.266 | 195.0 |
 RitualDance_1920x1080_60_10_420_37_RA.266 | 206.7 |
 Tango2_3840x2160_60_10_420_27_LD.266 | 44.3 |
 
-[580a67f](https://github.com/ffvvc/FFmpeg/commit/580a67f9f1da46b8c2a359bc9b0b10404f0b8d42) on i7-11700k
+
+
+[580a67f](https://github.com/ffvvc/FFmpeg/commit/580a67f9f1da46b8c2a359bc9b0b10404f0b8d42) on i7-11700k:
 Clip | FPS
 -- | -- 
 RitualDance_1920x1080_60_10_420_32_LD.266 | 138
