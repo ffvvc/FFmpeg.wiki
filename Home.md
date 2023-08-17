@@ -15,15 +15,15 @@ You can start with ff_vvc_task_run, see [introductions](https://github.com/ffvvc
 Command: 3 times average for "ffmpeg -i xxx.bit -vsync 0 -f rawvideo /dev/null -y"
 
 
-[ae76f43](https://github.com/ffvvc/FFmpeg/commit/ae76f43e2e47426544d4dedae1cdc3e16f546458) on i7-12700
+[577acdea](https://github.com/ffvvc/FFmpeg/commit/577acdea625e4d1ac4a0b1a6d16fc94f1fab02ab) on i7-12700
 Clip | FPS
 -- | -- 
-RitualDance_1920x1080_60_10_420_32_LD.26 | 166.7 
-RitualDance_1920x1080_60_10_420_37_RA.266 | 173.7 
-NovosobornayaSquare_1920x1080.bin|200.7  
-Chimera_8bit_1080P_1000_frames.vvc|199.3
-BQTerrace_1920x1080_60_10_420_22_RA.vvc|94.7 
-Tango2_3840x2160_60_10_420_27_LD.266 | 42.7 
+BQTerrace_1920x1080_60_10_420_22_RA.vvc | 120.0 |
+Chimera_8bit_1080P_1000_frames.vvc | 257.3 |
+NovosobornayaSquare_1920x1080.bin | 239.0 |
+RitualDance_1920x1080_60_10_420_32_LD.266 | 195.0 |
+RitualDance_1920x1080_60_10_420_37_RA.266 | 206.7 |
+Tango2_3840x2160_60_10_420_27_LD.266 | 44.3 |
 
 [580a67f](https://github.com/ffvvc/FFmpeg/commit/580a67f9f1da46b8c2a359bc9b0b10404f0b8d42) on i7-11700k
 Clip | FPS
