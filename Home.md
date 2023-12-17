@@ -15,15 +15,16 @@ You can start with ff_vvc_task_run, see [introductions](https://github.com/ffvvc
 Command: [perf.py](https://github.com/ffvvc/tests/blob/main/tools/perf.py) -f ./ffmpeg performance/
 
 
-[d74a3b47](https://github.com/ffvvc/FFmpeg/commit/d74a3b47e63b0de6130e4806408b165d70e87c42)(2023/10/07) on i7-12700:
-Clip | FPS
--- | -- 
-BQTerrace_1920x1080_60_10_420_22_RA.vvc | 127.3 |
-Chimera_8bit_1080P_1000_frames.vvc | 275.0 |
-NovosobornayaSquare_1920x1080.bin | 258.3 |
-RitualDance_1920x1080_60_10_420_32_LD.266 | 205.7 |
-RitualDance_1920x1080_60_10_420_37_RA.266 | 219.3 |
-Tango2_3840x2160_60_10_420_27_LD.266 | 47.0 |
+[d912ba17238eb7efb1892ad2b97e4443afe40cab](https://github.com/ffvvc/FFmpeg/commit/d912ba17238eb7efb1892ad2b97e4443afe40cab) (2023/12/17) on i7-12700K:
+Clip|FPS (16 Threads)|
+--|--|
+BQTerrace_1920x1080_60_10_420_22_RA.vvc	    |141.3	|
+Chimera_8bit_1080P_1000_frames.vvc	    |290.3	|
+NovosobornayaSquare_1920x1080.bin	    |267.3	|
+RitualDance_1920x1080_60_10_420_32_LD.266   |268.3	|
+RitualDance_1920x1080_60_10_420_37_RA.266   |263.3	|
+Tango2_3840x2160_60_10_420_27_LD.266        |60.3	|
+
 
 [577acdea](https://github.com/ffvvc/FFmpeg/commit/577acdea625e4d1ac4a0b1a6d16fc94f1fab02ab) on M1 Mac Pro:
 Clip | FPS
